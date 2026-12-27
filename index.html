@@ -336,8 +336,117 @@
             ]
           }
         ]
-      }
+      },
+      {
+  "id": "alg1",
+  "title": "Algèbre 1",
+  "subtitle": "Espaces Vectoriels, Espaces Euclidiens & Géométrie Affine",
+  "source": "Étudiants S1 \"CAVSN et GEER\" pour FPO",
+  "icon": "sigma",
+  "color": "from-pink-500 to-fuchsia-600",
+  "border": "hover:border-pink-500/60",
+  "badge": "bg-pink-500/10 text-pink-400 border-pink-500/20",
+  "chapters": [
+    {
+      "name": "Chapitre 1 : Espaces Vectoriels & Bases",
+      "formulas": [
+        {
+          "title": "Sous-espace vectoriel",
+          "desc": "Critère pour F ⊂ E",
+          "tex": "0_E \\in F \\;;\\; \\forall u,v \\in F,\\ \\forall \\lambda,\\beta \\in \\mathbb{R} : \\lambda u+\\beta v \\in F"
+        },
+        {
+          "title": "Famille libre",
+          "desc": "Base = libre et génératrice",
+          "tex": "\\sum_{i=1}^n \\lambda_i u_i = 0_E \\implies \\lambda_1=\\dots=\\lambda_n=0"
+        },
+        {
+          "title": "Somme directe",
+          "desc": "Décomposition unique",
+          "tex": "F_1 \\oplus F_2 \\iff F_1 \\cap F_2 = \\{0_E\\}"
+        },
+        {
+          "title": "Changement de base",
+          "desc": "P : matrice de passage de B à B’",
+          "tex": "X = PX' \\quad ; \\quad X' = P^{-1}X"
+        }
+      ]
+    },
+    {
+      "name": "Chapitre 2 : Espaces Euclidiens",
+      "formulas": [
+        {
+          "title": "Angle et orthogonalité",
+          "desc": "Produit scalaire",
+          "tex": "\\cos\\theta = \\frac{\\langle u,v\\rangle}{\\|u\\|\\,\\|v\\|} \\quad ; \\quad u\\perp v \\iff \\langle u,v\\rangle=0"
+        },
+        {
+          "title": "Orthogonal d’un sous-espace",
+          "desc": "Dans R^n",
+          "tex": "F\\oplus F^\\perp=\\mathbb{R}^n \\quad ; \\quad \\dim F^\\perp = n-\\dim F"
+        },
+        {
+          "title": "Procédé de Gram-Schmidt",
+          "desc": "Orthonormalisation d’une famille libre",
+          "tex": "u_k' = u_k-\\sum_{j<k}\\langle u_k,e_j\\rangle e_j \\quad ; \\quad e_k=\\frac{u_k'}{\\|u_k'\\|}"
+        },
+        {
+          "title": "Projection orthogonale",
+          "desc": "(f1,…,fp) base orthonormée de F",
+          "tex": "p_F(x)=\\sum_{i=1}^p \\langle x,f_i\\rangle f_i \\quad ; \\quad d(x,F)=\\|x-p_F(x)\\|"
+        },
+        {
+          "title": "Symétrie orthogonale",
+          "desc": "Par rapport à F",
+          "tex": "s_F = 2p_F - \\mathrm{id}"
+        },
+        {
+          "title": "Matrice de Gram et projecteur",
+          "desc": "M : colonnes f_i, base quelconque de F",
+          "tex": "G=M^TM \\quad ; \\quad P_F = MG^{-1}M^T"
+        }
+      ]
+    },
+    {
+      "name": "Chapitre 3 : Géométrie Affine",
+      "formulas": [
+        {
+          "title": "Droite du plan",
+          "desc": "Vecteur normal (a,b), directeur (−b,a)",
+          "tex": "ax+by+c=0"
+        },
+        {
+          "title": "Plan de R³",
+          "desc": "n(a,b,c) : vecteur normal",
+          "tex": "ax+by+cz+d=0"
+        },
+        {
+          "title": "Coplanarité",
+          "desc": "Quatre points A, B, C, D",
+          "tex": "\\det(\\vec{AB},\\vec{AC},\\vec{AD})=0"
+        },
+        {
+          "title": "Distance à un plan",
+          "desc": "Repère orthonormé",
+          "tex": "d(A,P)=\\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}"
+        },
+        {
+          "title": "Distance à une droite",
+          "desc": "Droite (M0, v) dans R³",
+          "tex": "d(A,D)=\\frac{\\|\\vec{v}\\wedge\\vec{AM_0}\\|}{\\|\\vec{v}\\|}"
+        },
+        {
+          "title": "Symétrique orthogonal",
+          "desc": "H : projeté orthogonal de A",
+          "tex": "A' = 2H - A"
+        }
+      ]
+    }
+  ]
+}
     ];
+
+    const moduleDocs = {"alg1": [["Cours et TD", "alg-cours-td"], ["Feuilles 0&1 : Géométrie", "alg-feuille-geometrie"], ["Feuille : Espaces euclidiens", "alg-feuille-euclidien"], ["Géométrie dans R³ (corrigé)", "alg-geometrie-r3"], ["Corrigé TD 1", "alg-corrige-td1"], ["Examens blancs", "alg-examens-blancs"]], "thermochim": [["TD Séries 2 à 5", "thermochim-td"]], "thermo": [["Cours", "thermo-cours"]], "atom": [["Exercices corrigés", "atom-exercices-corriges"]]};
 
     let currentModule = null;
     let activeChapter = 'all';
@@ -370,6 +479,15 @@
 
     function openModule(id) {
       currentModule = modulesData.find(m => m.id === id);
+
+      // Google Analytics: track each module opened by a visitor.
+      if (typeof gtag === 'function' && currentModule) {
+        gtag('event', 'view_module', {
+          module_id: id,
+          module_name: currentModule.title
+        });
+      }
+
       activeChapter = 'all';
       document.getElementById('searchInput').value = '';
 
@@ -393,6 +511,8 @@
           </div>
         </div>
       `;
+
+      document.getElementById('moduleHeader').insertAdjacentHTML('beforeend', `<div class="relative z-10 flex flex-wrap gap-2 mt-4">${(moduleDocs[id] || []).map(d => `<a href="pdfs/${d[1]}.pdf" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700">📄 ${d[0]}</a>`).join('')}</div>`);
 
       renderTabs();
       renderFormulas();
